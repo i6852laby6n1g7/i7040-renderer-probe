@@ -1,5 +1,7 @@
 """Shared fixtures for the probe service test-suite."""
 
+from src.textstats import normalize_word
+
 SAMPLE_TEXT = "Hello hello WORLD. This is a tiny corpus!"
 
 SMALL_CORPUS = [
@@ -7,11 +9,6 @@ SMALL_CORPUS = [
     "jumps over the lazy dog",
     "The Quick Brown Fox",
 ]
-
-
-def normalize_word(word: str) -> str:
-    """Lower-case *word* and strip surrounding punctuation."""
-    return word.strip(".,!?;:\"'()[]{}").lower()
 
 
 def rounded_average(values):
