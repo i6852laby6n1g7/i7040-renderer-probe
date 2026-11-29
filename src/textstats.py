@@ -22,3 +22,12 @@ def average_word_length(text: str) -> float:
     if not words:
         return 0.0
     return sum(len(word) for word in words) / len(words)
+
+DASH_CHARS = "\u2010\u2011\u2012\u2013\u2014\u2015"
+
+
+def normalize_dashes(text: str) -> str:
+    """Replace unicode dash variants in *text* with a plain hyphen."""
+    for ch in DASH_CHARS:
+        text = text.replace(ch, "-")
+    return text
