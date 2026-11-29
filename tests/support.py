@@ -24,3 +24,8 @@ def rounded_average(values):
 def corpus_lines(corpus=SMALL_CORPUS):
     """Flatten *corpus* into the individual non-empty lines."""
     return [line for text in corpus for line in text.splitlines() if line.strip()]
+
+
+def dash_tokens(text):
+    """Split *text* into tokens after normalizing dash variants."""
+    return [token for token in normalize_dashes(text).split() if token]
