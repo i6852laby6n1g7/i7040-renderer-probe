@@ -1,16 +1,23 @@
 """Small text-statistics helpers."""
 
+STRIP_CHARS = ".,!?;:\"'()[]{}‘’"
+
 
 def word_count(text: str) -> int:
     """Return the number of whitespace-separated words in *text*."""
     return len(text.split())
 
 
+def normalize_word(word: str) -> str:
+    """Lower-case *word* and strip surrounding punctuation."""
+    return word.strip(STRIP_CHARS).lower()
+
+
 def unique_words(text: str) -> int:
     """Return the number of distinct words, ignoring case and punctuation."""
     seen = set()
     for word in text.split():
-        cleaned = word.strip(".,!?;:\"'()[]{}").lower()
+        cleaned = normalize_word(word)
         if cleaned:
             seen.add(cleaned)
     return len(seen)
